@@ -7,6 +7,9 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>Feliz Aniversário!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     * {
       box-sizing: border-box;
@@ -26,7 +29,7 @@
       overscroll-behavior: none;
       touch-action: none;
       background: #14111f;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
     }
 
     canvas {
@@ -38,7 +41,6 @@
       touch-action: none;
     }
 
-    /* ---------- Dica de controle ---------- */
     .hint {
       position: fixed;
       top: calc(env(safe-area-inset-top, 0px) + 14px);
@@ -64,7 +66,6 @@
       50% { transform: translateX(-50%) scale(1.05); }
     }
 
-    /* ---------- Botões de controle (touch) ---------- */
     .controls {
       position: fixed;
       left: 0;
@@ -80,7 +81,6 @@
     .controls.hidden { opacity: 0; pointer-events: none; }
     .controls.hidden .ctrl-btn { pointer-events: none; }
 
-    /* Só mostra os botões em dispositivos de toque */
     @media (hover: none) and (pointer: coarse) {
       .controls { display: flex; }
     }
@@ -110,21 +110,20 @@
       background: rgba(232, 104, 136, 0.75);
     }
 
-    /* ---------- Cartão final ---------- */
     .card-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(16, 12, 28, 0.55);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
+      background: radial-gradient(circle at center, rgba(22, 16, 36, 0.68) 0%, rgba(9, 7, 16, 0.86) 100%);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       display: flex;
-      padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+      padding: max(18px, env(safe-area-inset-top, 0px)) max(18px, env(safe-area-inset-right, 0px)) max(18px, env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px));
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       touch-action: pan-y;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.45s ease;
+      transition: opacity 0.55s ease;
       z-index: 10;
     }
 
@@ -134,76 +133,209 @@
     }
 
     .card {
+      position: relative;
       margin: auto;
-      background: #fffdf9;
-      border: 4px solid #f2b5c4;
-      border-radius: 20px;
-      max-width: 460px;
+      background:
+        radial-gradient(circle at 18% 14%, rgba(246, 200, 114, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 85% 88%, rgba(232, 104, 136, 0.16) 0%, transparent 50%),
+        linear-gradient(155deg, #211a33 0%, #151024 55%, #1b132b 100%);
+      border: 1.5px solid rgba(246, 200, 114, 0.5);
+      border-radius: 26px;
+      max-width: 470px;
       width: 100%;
-      padding: 28px 24px;
+      padding: 36px 28px 30px;
       text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
-      transform: translateY(20px) scale(0.95);
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
+      box-shadow:
+        0 28px 70px rgba(0, 0, 0, 0.68),
+        0 0 40px rgba(232, 104, 136, 0.15),
+        inset 0 1px 0 rgba(255, 244, 214, 0.22);
+      transform: translateY(26px) scale(0.94);
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border-radius: 18px;
+      border: 1px solid rgba(246, 200, 114, 0.22);
+      pointer-events: none;
     }
 
     .card-overlay.visible .card {
       transform: translateY(0) scale(1);
     }
 
+    .card-bunting {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 36px;
+      pointer-events: none;
+      opacity: 0.92;
+    }
+
+    .card-corner {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      pointer-events: none;
+      opacity: 0.65;
+    }
+    .card-corner.tl { top: 15px; left: 15px; border-top: 2px solid #f6c872; border-left: 2px solid #f6c872; border-top-left-radius: 6px; }
+    .card-corner.tr { top: 15px; right: 15px; border-top: 2px solid #f6c872; border-right: 2px solid #f6c872; border-top-right-radius: 6px; }
+    .card-corner.bl { bottom: 15px; left: 15px; border-bottom: 2px solid #f6c872; border-left: 2px solid #f6c872; border-bottom-left-radius: 6px; }
+    .card-corner.br { bottom: 15px; right: 15px; border-bottom: 2px solid #f6c872; border-right: 2px solid #f6c872; border-bottom-right-radius: 6px; }
+
+    .card-sparkles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .sparkle {
+      position: absolute;
+      color: #f6c872;
+      font-size: 12px;
+      opacity: 0.35;
+      animation: twinkle 3s ease-in-out infinite;
+    }
+    .sparkle:nth-child(1) { top: 18%; left: 11%; animation-delay: 0s; font-size: 14px; }
+    .sparkle:nth-child(2) { top: 22%; right: 12%; animation-delay: 0.8s; color: #f497b0; }
+    .sparkle:nth-child(3) { bottom: 26%; left: 10%; animation-delay: 1.5s; color: #f497b0; font-size: 10px; }
+    .sparkle:nth-child(4) { bottom: 20%; right: 11%; animation-delay: 2.1s; font-size: 15px; }
+    .sparkle:nth-child(5) { top: 48%; left: 6%; animation-delay: 1.1s; font-size: 9px; }
+    .sparkle:nth-child(6) { top: 44%; right: 7%; animation-delay: 2.5s; font-size: 11px; }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.9) rotate(0deg); }
+      50% { opacity: 0.85; transform: scale(1.2) rotate(12deg); }
+    }
+
+    .card-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      margin-top: 8px;
+      margin-bottom: 12px;
+      border-radius: 999px;
+      background: rgba(246, 200, 114, 0.12);
+      border: 1px solid rgba(246, 200, 114, 0.35);
+      color: #f6c872;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .card-icon-wrap {
+      position: relative;
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(246, 200, 114, 0.22) 0%, rgba(232, 104, 136, 0.12) 65%, transparent 100%);
+      border: 1.5px solid rgba(246, 200, 114, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 24px rgba(246, 200, 114, 0.2);
+    }
+
     .card-icon {
-      font-size: 42px;
-      margin-bottom: 10px;
-      display: block;
+      font-size: 34px;
+      line-height: 1;
+      filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.45));
     }
 
     .card h1 {
-      color: #c94a6a;
-      font-size: clamp(1.35rem, 6vw, 1.65rem);
-      margin-bottom: 14px;
-      font-weight: 800;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      background: linear-gradient(135deg, #fff3d6 0%, #f6c872 48%, #f497b0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-size: clamp(1.85rem, 7vw, 2.3rem);
+      line-height: 1.15;
+      margin-bottom: 10px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .card-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 0 auto 16px;
+      width: 72%;
+    }
+    .card-divider span {
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, transparent, rgba(246, 200, 114, 0.55), transparent);
+    }
+    .card-divider i {
+      font-style: normal;
+      color: #f6c872;
+      font-size: 0.85rem;
     }
 
     .card p {
-      color: #4a3f46;
-      font-size: clamp(0.98rem, 4vw, 1.05rem);
-      line-height: 1.6;
+      color: #eae3f2;
+      font-size: clamp(0.95rem, 3.8vw, 1.03rem);
+      line-height: 1.68;
       margin-bottom: 20px;
       white-space: pre-line;
+      font-weight: 400;
     }
 
     .card .signature {
-      color: #9e6b78;
-      font-weight: 700;
-      font-size: 0.95rem;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      color: #f6c872;
+      font-weight: 600;
+      font-size: 1.25rem;
       margin-bottom: 22px;
+      letter-spacing: 0.02em;
     }
 
     .replay-btn {
-      background: #e86888;
-      color: #fff;
-      border: none;
+      position: relative;
+      background: linear-gradient(135deg, #e86888 0%, #c94a6a 100%);
+      color: #fffdf9;
+      border: 1px solid rgba(255, 232, 185, 0.45);
       border-radius: 999px;
-      padding: 14px 32px;
+      padding: 13px 32px;
       min-height: 48px;
-      font-size: 1rem;
+      font-size: 0.95rem;
       font-weight: 700;
+      letter-spacing: 0.03em;
       cursor: pointer;
       touch-action: manipulation;
-      box-shadow: 0 4px 14px rgba(232, 104, 136, 0.4);
-      transition: transform 0.15s ease, background 0.15s ease;
+      box-shadow: 0 8px 22px rgba(201, 74, 106, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
     }
 
-    .replay-btn:hover { background: #d95576; transform: translateY(-2px); }
+    .replay-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.07);
+      box-shadow: 0 12px 26px rgba(232, 104, 136, 0.52);
+    }
     .replay-btn:active { transform: scale(0.96); }
 
-    /* Celulares deitados (pouca altura) */
-    @media (max-height: 480px) {
-      .card { padding: 16px 20px; }
-      .card-icon { font-size: 30px; margin-bottom: 4px; }
-      .card h1 { margin-bottom: 8px; }
-      .card p { margin-bottom: 12px; line-height: 1.4; }
-      .card .signature { margin-bottom: 12px; }
+    @media (max-height: 520px) {
+      .card { padding: 22px 20px 20px; }
+      .card-badge { margin-top: 4px; margin-bottom: 8px; }
+      .card-icon-wrap { width: 52px; height: 52px; margin-bottom: 8px; }
+      .card-icon { font-size: 26px; }
+      .card h1 { font-size: 1.55rem; margin-bottom: 6px; }
+      .card-divider { margin-bottom: 10px; }
+      .card p { margin-bottom: 12px; line-height: 1.45; font-size: 0.92rem; }
+      .card .signature { margin-bottom: 12px; font-size: 1.1rem; }
       .ctrl-btn { width: 64px; height: 64px; font-size: 1.7rem; }
     }
   </style>
@@ -221,8 +353,47 @@
 
   <div class="card-overlay" id="cardOverlay">
     <div class="card">
-      <span class="card-icon">🎂✨</span>
+      <svg class="card-bunting" viewBox="0 0 460 36" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,4 Q115,24 230,10 Q345,24 460,4" fill="none" stroke="rgba(246,200,114,0.45)" stroke-width="1.5"/>
+        <polygon points="34,11 48,13 39,25" fill="#e86888"/>
+        <polygon points="78,16 92,17 84,29" fill="#f6c872"/>
+        <polygon points="124,18 138,17 132,29" fill="#b983ff"/>
+        <polygon points="170,15 184,13 178,25" fill="#e86888"/>
+        <polygon points="223,11 237,11 230,23" fill="#f6c872"/>
+        <polygon points="276,13 290,15 282,25" fill="#b983ff"/>
+        <polygon points="322,17 336,18 328,29" fill="#e86888"/>
+        <polygon points="368,17 382,16 376,29" fill="#f6c872"/>
+        <polygon points="412,13 426,11 421,25" fill="#b983ff"/>
+      </svg>
+
+      <div class="card-corner tl"></div>
+      <div class="card-corner tr"></div>
+      <div class="card-corner bl"></div>
+      <div class="card-corner br"></div>
+
+      <div class="card-sparkles" aria-hidden="true">
+        <span class="sparkle">✦</span>
+        <span class="sparkle">✧</span>
+        <span class="sparkle">✦</span>
+        <span class="sparkle">✧</span>
+        <span class="sparkle">•</span>
+        <span class="sparkle">•</span>
+      </div>
+
+      <div class="card-badge">✦ Especial de Aniversário ✦</div>
+
+      <div class="card-icon-wrap">
+        <span class="card-icon">🎂</span>
+      </div>
+
       <h1 id="cardTitle"></h1>
+
+      <div class="card-divider" aria-hidden="true">
+        <span></span>
+        <i>✦</i>
+        <span></span>
+      </div>
+
       <p id="cardBody"></p>
       <div class="signature" id="cardSignature"></div>
       <button class="replay-btn" id="replayBtn">Jogar novamente</button>
@@ -230,20 +401,19 @@
   </div>
 
   <script>
-    // =========================================================
-    // 1. EDITE SUA MENSAGEM E A FALA DO BALÃO AQUI
-    // =========================================================
-    const FALA_BALAO = "feliz aniversario, maninha";
+    const FALAS_BALAO = [
+      "feliz aniversario, maninha!",
+      "achou que eu ia esquecer do seu dia?\neu disse que agora não esqueço mais.",
+      "já que eu nao to perto o bastante para comemorar da forma que eu gostaria, entao preparei um bolo pra você.",
+      "espero que goste, e que esse dia de hoje seja incrivel pra você.\n\nfiz um cartão de aniversáio pra vc também, leia ele."
+    ];
 
     const MENSAGEM = {
       titulo: "Feliz Aniversário!",
       texto: "Trouxe esse bolo especialmente para comemorar o seu dia e agradecer por cada momento incrível ao seu lado.\n\nQue seu novo ano seja cheio de alegrias!",
-      assinatura: "Com carinho, Gaah ♥"
+      assinatura: "~ gaah ♥"
     };
 
-    // =========================================================
-    // 2. ARQUIVOS NA MESMA PASTA DO HTML
-    // =========================================================
     const path = 'assets/';
     const ASSETS = {
       bg: path + 'background.png',
@@ -269,9 +439,6 @@
     const btnLeft = document.getElementById('btnLeft');
     const btnRight = document.getElementById('btnRight');
 
-    // ---------------------------------------------------------
-    // Tamanho do canvas (usa viewport real do mobile + DPR nítido)
-    // ---------------------------------------------------------
     let W = window.innerWidth;
     let H = window.innerHeight;
     let DPR = 1;
@@ -317,9 +484,11 @@
 
     const DISTANCIA_VIRAR = 0.25;
     const DISTANCIA_ENTREGAR = 0.085;
+    const CHARS_PER_SECOND = 18;
+    const TEMPO_LEITURA_BALAO = 2.2;
 
     const state = {
-      boyX: 0.24,
+      boyX: 0.12,
       boyDir: 1,
       girlX: 0.83,
       girlPose: 'back',
@@ -330,12 +499,13 @@
       targetX: null,
       particles: [],
       bubbleActive: false,
+      bubbleIndex: 0,
       bubbleTimer: 0,
       typedChars: 0,
-      cardScheduled: false
+      readPauseTimer: 0,
+      cardShown: false
     };
 
-    // Fontes de entrada: teclado + botões na tela
     const keys = { left: false, right: false };
     const touchBtn = { left: false, right: false };
 
@@ -343,10 +513,37 @@
       hint.classList.add('hidden');
     }
 
-    // ---------------------------------------------------------
-    // Teclado
-    // ---------------------------------------------------------
+    function advanceDialogue() {
+      if (!state.bubbleActive || state.cardShown) return;
+      const currentLine = FALAS_BALAO[state.bubbleIndex] || "";
+
+      if (state.typedChars < currentLine.length) {
+        state.typedChars = currentLine.length;
+        state.bubbleTimer = currentLine.length / CHARS_PER_SECOND;
+        state.readPauseTimer = 0;
+        return;
+      }
+
+      if (state.bubbleIndex < FALAS_BALAO.length - 1) {
+        state.bubbleIndex++;
+        state.bubbleTimer = 0;
+        state.typedChars = 0;
+        state.readPauseTimer = 0;
+      } else {
+        state.cardShown = true;
+        cardOverlay.classList.add('visible');
+      }
+    }
+
     window.addEventListener('keydown', (e) => {
+      if (state.delivered && state.bubbleActive && !state.cardShown) {
+        if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          advanceDialogue();
+          return;
+        }
+      }
+
       if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
         keys.right = true;
         state.targetX = null;
@@ -376,11 +573,6 @@
       if (document.hidden) releaseAllInputs();
     });
 
-    // ---------------------------------------------------------
-    // Métricas da cena:
-    // - Paisagem (W >= H): preenche a tela toda (cover)
-    // - Retrato (W < H): ajusta à largura para não cortar (contain)
-    // ---------------------------------------------------------
     function getSceneMetrics() {
       const img = images.bg;
       if (!img) {
@@ -404,13 +596,14 @@
       return Math.max(0, Math.min(1, (clientX - drawX) / drawW));
     }
 
-    // ---------------------------------------------------------
-    // Toque / arrastar na tela (um dedo por vez)
-    // ---------------------------------------------------------
     let canvasPointerId = null;
 
     canvas.addEventListener('pointerdown', (e) => {
-      if (state.delivered) return;
+      if (state.delivered) {
+        e.preventDefault();
+        advanceDialogue();
+        return;
+      }
       e.preventDefault();
       canvasPointerId = e.pointerId;
       try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
@@ -430,9 +623,6 @@
     canvas.addEventListener('pointerup', endCanvasPointer);
     canvas.addEventListener('pointercancel', endCanvasPointer);
 
-    // ---------------------------------------------------------
-    // Botões ◀ ▶ na tela (segurar para andar)
-    // ---------------------------------------------------------
     function bindHoldButton(el, side) {
       const press = (e) => {
         e.preventDefault();
@@ -442,7 +632,7 @@
         el.classList.add('active');
         hideHint();
       };
-      const release = (e) => {
+      const release = () => {
         touchBtn[side] = false;
         el.classList.remove('active');
       };
@@ -455,9 +645,6 @@
     bindHoldButton(btnLeft, 'left');
     bindHoldButton(btnRight, 'right');
 
-    // ---------------------------------------------------------
-    // Bloqueia gestos indesejados (zoom, scroll, pull-to-refresh)
-    // ---------------------------------------------------------
     ['gesturestart', 'gesturechange', 'gestureend'].forEach((ev) =>
       document.addEventListener(ev, (e) => e.preventDefault())
     );
@@ -466,9 +653,6 @@
     }, { passive: false });
     document.addEventListener('contextmenu', (e) => e.preventDefault());
 
-    // ---------------------------------------------------------
-    // Reiniciar
-    // ---------------------------------------------------------
     replayBtn.addEventListener('click', () => {
       state.boyX = 0.24;
       state.boyDir = 1;
@@ -477,9 +661,11 @@
       state.targetX = null;
       state.particles = [];
       state.bubbleActive = false;
+      state.bubbleIndex = 0;
       state.bubbleTimer = 0;
       state.typedChars = 0;
-      state.cardScheduled = false;
+      state.readPauseTimer = 0;
+      state.cardShown = false;
       releaseAllInputs();
       cardOverlay.classList.remove('visible');
       controls.classList.remove('hidden');
@@ -516,15 +702,50 @@
       ctx.restore();
     }
 
-    function drawSpeechBubble(x, y, text) {
+    function wrapTextLines(text, maxWidth) {
+      const paragraphs = text.split('\n');
+      const lines = [];
+      for (const paragraph of paragraphs) {
+        if (paragraph === '') {
+          lines.push('');
+          continue;
+        }
+        const words = paragraph.split(' ');
+        let currentLine = '';
+        for (const word of words) {
+          const testLine = currentLine ? currentLine + ' ' + word : word;
+          if (ctx.measureText(testLine).width <= maxWidth) {
+            currentLine = testLine;
+          } else {
+            if (currentLine) lines.push(currentLine);
+            currentLine = word;
+          }
+        }
+        lines.push(currentLine);
+      }
+      return lines;
+    }
+
+    function drawSpeechBubble(x, y, visibleLength, fullText) {
       ctx.save();
-      const fontSize = Math.max(12, Math.min(16, W / 26));
-      ctx.font = `bold ${fontSize}px "Segoe UI", system-ui, sans-serif`;
+      const fontSize = Math.max(12, Math.min(15, W / 27));
+      ctx.font = `bold ${fontSize}px "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif`;
       const paddingX = 14;
-      const fullWidth = ctx.measureText(FALA_BALAO).width;
-      const boxW = fullWidth + paddingX * 2;
-      const boxH = fontSize * 2.4;
-      const margin = 8;
+      const paddingY = 10;
+      const lineHeight = fontSize * 1.38;
+      const margin = 10;
+      const maxBoxW = Math.min(340, W - margin * 2);
+      const maxTextW = maxBoxW - paddingX * 2;
+
+      const wrappedLines = wrapTextLines(fullText, maxTextW);
+      let longestLineW = 0;
+      for (const line of wrappedLines) {
+        const w = ctx.measureText(line).width;
+        if (w > longestLineW) longestLineW = w;
+      }
+
+      const boxW = Math.min(maxBoxW, Math.max(60, longestLineW + paddingX * 2));
+      const boxH = wrappedLines.length * lineHeight + paddingY * 2;
 
       let boxX = x - boxW / 2;
       boxX = Math.max(margin, Math.min(W - boxW - margin, boxX));
@@ -565,7 +786,15 @@
       ctx.fillStyle = '#4a3f46';
       ctx.textAlign = 'left';
       ctx.textBaseline = 'middle';
-      ctx.fillText(text, boxX + paddingX, boxY + boxH / 2 + 1);
+
+      let remainingChars = visibleLength;
+      wrappedLines.forEach((line, index) => {
+        if (remainingChars <= 0) return;
+        const slice = line.slice(0, remainingChars);
+        const lineY = boxY + paddingY + lineHeight * (index + 0.5);
+        ctx.fillText(slice, boxX + paddingX, lineY);
+        remainingChars -= line.length + 1;
+      });
 
       ctx.restore();
     }
@@ -607,9 +836,6 @@
           state.girlPose = 'cake';
           state.walking = false;
           state.boyDir = 1;
-          state.bubbleActive = true;
-          state.bubbleTimer = 0;
-          state.typedChars = 0;
 
           releaseAllInputs();
           state.targetX = null;
@@ -619,6 +845,17 @@
           const { drawX, drawW, drawH, groundY } = getSceneMetrics();
           const midX = drawX + drawW * ((state.boyX + state.girlX) / 2);
           spawnCelebration(midX, groundY - drawH * 0.16);
+
+          if (FALAS_BALAO.length > 0) {
+            state.bubbleActive = true;
+            state.bubbleIndex = 0;
+            state.bubbleTimer = 0;
+            state.typedChars = 0;
+            state.readPauseTimer = 0;
+          } else {
+            state.cardShown = true;
+            cardOverlay.classList.add('visible');
+          }
         } else if (dist <= DISTANCIA_VIRAR) {
           state.girlPose = 'left';
         } else {
@@ -626,18 +863,16 @@
         }
       }
 
-      if (state.bubbleActive) {
+      if (state.bubbleActive && !state.cardShown) {
+        const currentLine = FALAS_BALAO[state.bubbleIndex] || "";
         state.bubbleTimer += dt;
-        const charsPerSecond = 18;
-        state.typedChars = Math.min(FALA_BALAO.length, Math.floor(state.bubbleTimer * charsPerSecond));
+        state.typedChars = Math.min(currentLine.length, Math.floor(state.bubbleTimer * CHARS_PER_SECOND));
 
-        if (state.typedChars >= FALA_BALAO.length && !state.cardScheduled) {
-          state.cardScheduled = true;
-          setTimeout(() => {
-            if (state.delivered) {
-              cardOverlay.classList.add('visible');
-            }
-          }, 1000);
+        if (state.typedChars >= currentLine.length) {
+          state.readPauseTimer += dt;
+          if (state.readPauseTimer >= TEMPO_LEITURA_BALAO) {
+            advanceDialogue();
+          }
         }
       }
 
@@ -661,7 +896,6 @@
 
       const charHeight = drawH * 0.20;
 
-      // ----- Ket -----
       const gx = drawX + drawW * state.girlX;
       const girlBob = Math.sin(state.idleTimer * 3.0) * (charHeight * 0.015);
 
@@ -692,7 +926,6 @@
         ctx.restore();
       }
 
-      // ----- Gaah -----
       const bx = drawX + drawW * state.boyX;
 
       ctx.fillStyle = 'rgba(0, 0, 0, 0.24)';
@@ -730,12 +963,11 @@
         ctx.restore();
       }
 
-      if (state.bubbleActive) {
-        const visibleText = FALA_BALAO.slice(0, state.typedChars);
-        drawSpeechBubble(bx, groundY - bh - 12 - stepBounce, visibleText);
+      if (state.bubbleActive && FALAS_BALAO.length > 0) {
+        const fullText = FALAS_BALAO[state.bubbleIndex] || "";
+        drawSpeechBubble(bx, groundY - bh - 12 - stepBounce, state.typedChars, fullText);
       }
 
-      // ----- Partículas -----
       for (const p of state.particles) {
         if (p.isHeart) {
           drawHeart(p.x, p.y, p.size, p.color, Math.max(0, p.life));
